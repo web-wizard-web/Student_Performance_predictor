@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-header">🎓 Student Performance Predictor</h1>
+
+        <form method="POST" action="/">
+            
+            <h2 class="sub-header">Student Details</h2>
+            <div class="input-group-row">
+                <input type="text" name="roll_no" placeholder="Roll No" required>
+                <input type="text" name="student_name" placeholder="Student Name" required>
+                <select name="class_name" required>
+                    {% for cls in classes %}
+                        <option value="{{ cls }}">{{ cls }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <h2 class="sub-header">Subject Scores (Max 105)</h2>
+            <div class="input-group-row">
+                <label>Core Python: <input type="number" name="cp_total" min="0" max="105" value="70" required></label>
+                <label>Advanced Java: <input type="number" name="aj_total" min="0" max="105" value="80" required></label>
+                <label>Software Engineering: <input type="number" name="se_total" min="0" max="105" value="75" required></label>
+                <label>Data Warehousing: <input type="number" name="dw_total" min="0" max="105" value="85" required></label>
+            </div>
+
+            <h2 class="sub-header">Academic Factors</h2>
+            <div class="input-group-row">
+                <label>Prev. CGPA (0.0 - 10.0): <input type="number" name="previous_year_cgpa" min="0.0" max="10.0" step="0.01" value="7.5" required></label>
+                <label>Attendance (%): <input type="number" name="attendance" min="0" max="100" value="75" required></label>
+                <label>Hours Studied/Day: <input type="number" name="hours_studied" min="0" max="12" value="2" required></label>
+                <label>Assignments Submitted (%): <input type="number" name="assignments_submitted" min="0" max="100" value="80" required></label>
+            </div>
+
+            <button type="submit">🚀 Predict Performance</button>
+        </form>
+
+        {% if prediction_result %}
+            <div class="result-box {{ prediction_status }}">
+                <h3>Prediction Result</h3>
+                <p>{{ prediction_result }}</p>
+                {% if failed_subjects %}
+                    <p>Failed Subjects: **{{ failed_subjects | join(", ") }}**</p>
+                    <p class="resource-tip">🛑 Student failed subjects. Prediction was not performed, but marked as Fail based on subject scores.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
